@@ -1,0 +1,44 @@
+title: M2 hexapod — warm-up findings
+description: >
+  Daily check of the M2 hexapod during the warm-up block (BLOCK-T3) for the observers'
+  report: verdict, night-log line and findings (accuracy at rest, repeatability, move time,
+  actuator following error and stick-slip, motor current, drive faults, strut temperature,
+  day-to-day changes).
+authors:
+  - name: Carlos Morales
+    slack_name: cmorales
+# Times Square stops a run after 60 s by default; the EFD queries (block + previous days) need more.
+timeout: 5m
+tags:
+  - hexapod
+  - m2
+  - warm-up
+  - observers
+parameters:
+  day_obs:
+    type: string
+    format: dayobs
+    description: dayObs of the warm-up (YYYYMMDD).
+    dynamic_default: "today"
+  block_name:
+    type: string
+    description: Warm-up block name in the ScriptQueue.
+    default: "BLOCK-T3"
+  block_run:
+    type: integer
+    description: Which run of the block that day (0 = first, -1 = last).
+    default: 0
+    minimum: -10
+    maximum: 10
+  window_s:
+    type: integer
+    description: Analysis window after the block start [s].
+    default: 2700
+    minimum: 60
+    maximum: 14400
+  history_days:
+    type: integer
+    description: Previous days used as the usual values (0 = skip the day-to-day comparison).
+    default: 7
+    minimum: 0
+    maximum: 30
